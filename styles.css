@@ -555,3 +555,11 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
   .map-links { display: grid; grid-template-columns: 1fr; }
   .map-links .button { width: 100%; }
 }
+
+/* Keep the featured ingredient card readable on hover */
+.benefit-card--featured:hover,
+.benefit-card--featured:hover .benefit-no,
+.benefit-card--featured:hover .benefit-icon,
+.benefit-card--featured:hover h3,
+.benefit-card--featured:hover p,
+.benefit-card--featured:hover a { color: #fff; }
