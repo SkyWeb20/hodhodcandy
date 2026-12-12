@@ -1,10 +1,10 @@
 const productImage = '/manus-storage/public/async-images/iIBZHKbMp7s4Fn27rD1WGc/image-1.webp';
 
 const products = [
-  { id: 'classic', name: 'قوتوی کلاسیک', weight: '۲۵۰ گرم', category: 'classic', tag: 'پرفروش', price: 285000, ingredients: 'پسته · بادام · هل · دارچین', description: 'همان طعم اصیل و آشنای کرمان؛ متعادل، خوش‌عطر و مناسب هر ساعت از روز.' },
-  { id: 'energy', name: 'قوتوی انرژی', weight: '۲۵۰ گرم', category: 'energy', tag: 'انرژی روزانه', price: 315000, ingredients: 'گردو · کنجد · خرما · دارچین', description: 'ترکیبی پرانرژی برای صبح‌های شلوغ و عصرهایی که یک هل دادن کوچک لازم دارند.' },
-  { id: 'rose', name: 'قوتوی گل‌محمدی', weight: '۲۵۰ گرم', category: 'classic', tag: 'خوش‌عطر', price: 298000, ingredients: 'بادام · گل محمدی · هل · شکر سرخ', description: 'لطیف و معطر با رایحه‌ی گل محمدی؛ انتخابی آرام برای عصرانه‌های دوست‌داشتنی.' },
-  { id: 'gift', name: 'پک هدیه هدهد', weight: '۲ × ۲۵۰ گرم', category: 'gift', tag: 'برای هدیه', price: 625000, ingredients: 'کلاسیک · انرژی · کارت دست‌نویس', description: 'دو شیشه قوتو در یک جعبه‌ی گرم و دوست‌داشتنی؛ برای آن یک نفر که باید خوشحال شود.' }
+  { id: 'classic', name: 'قوتوی کلاسیک کرمانی', weight: '۲۵۰ گرم', category: 'classic', tag: 'پرفروش', price: 285000, ingredients: 'پسته · بادام · هل · دارچین', description: 'قاووت سنتی کرمانی با طعم متعادل و عطر هل؛ مناسب صبحانه، عصرانه و مصرف روزانه.' },
+  { id: 'energy', name: 'قوتوی انرژی هدهد', weight: '۲۵۰ گرم', category: 'energy', tag: 'انرژی روزانه', price: 315000, ingredients: 'گردو · کنجد · خرما · دارچین', description: 'قوتو با مغزها و دانه‌های مقوی برای صبح‌های شلوغ و میان‌وعده‌ای خوش‌طعم و سیرکننده.' },
+  { id: 'rose', name: 'قوتوی گل‌محمدی', weight: '۲۵۰ گرم', category: 'classic', tag: 'خوش‌عطر', price: 298000, ingredients: 'بادام · گل محمدی · هل · شکر سرخ', description: 'قاووت لطیف و معطر با رایحه‌ی گل محمدی؛ انتخابی دوست‌داشتنی برای عصرانه و هدیه.' },
+  { id: 'gift', name: 'پک هدیه قوتو هدهد', weight: '۲ × ۲۵۰ گرم', category: 'gift', tag: 'برای هدیه', price: 625000, ingredients: 'کلاسیک · انرژی · کارت دست‌نویس', description: 'دو شیشه قوتو کرمانی در جعبه‌ای شکیل؛ یک هدیه‌ی اصیل، خوش‌طعم و ماندگار برای عزیزان.' }
 ];
 
 let cart = JSON.parse(localStorage.getItem('hodhod-cart') || '[]');
