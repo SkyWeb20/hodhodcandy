@@ -13,6 +13,12 @@ let selectedMode = 'powder';
 let activeFilter = 'all';
 let cart = JSON.parse(localStorage.getItem('hodhod-cart') || '[]');
 let activeModalProduct = null;
+let activeModalPackage = '1kg';
+const packages = [
+  { key: '250g', label: '۲۵۰ گرم', fraction: .25 },
+  { key: '500g', label: 'نیم کیلو', fraction: .5 },
+  { key: '1kg', label: '۱ کیلوگرم', fraction: 1 }
+];
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const formatPrice = (number) => `${Number(number).toLocaleString('fa-IR')} تومان`;
@@ -35,19 +41,23 @@ function priceFor(product) {
   const rawPrice = Number(selectedMode === 'powder' ? product.price_powder : product.price_shape);
   return rawPrice > 0 ? rawPrice * 1000 : 0;
 }
-function cartKey(productId, mode = selectedMode) { return `${productId}-${mode}`; }
+function packageFor(key = '1kg') { return packages.find((item) => item.key === key) || packages[2]; }
+function packagePrice(product, packageKey = '1kg') { return Math.round(priceFor(product) * packageFor(packageKey).fraction); }
+function packageLabel(packageKey = '1kg') { return packageFor(packageKey).label; }
+function cartKey(productId, mode = selectedMode, packageKey = '1kg') { return `${productId}-${mode}-${packageKey}`; }
 
 function renderProducts() {
   const visible = products.filter((product) => priceFor(product) > 0 && (activeFilter === 'all' || categoryFor(product) === activeFilter));
   const grid = $('#productGrid');
   grid.innerHTML = visible.map((product) => {
-    const price = priceFor(product);
+    const price = packagePrice(product);
     return `<article class="product-card reveal is-visible" data-category="${categoryFor(product)}" data-product-id="${product.id}">
       <div class="product-art"><span class="product-chip">${productTag(product)}</span><img src="${productImage}" alt="قاووت ${product.title} هدهد" /></div>
       <div class="product-info">
-        <div class="product-topline"><h3>قاووت ${product.title}</h3><span class="product-weight">۱ کیلوگرم</span></div>
+        <div class="product-topline"><h3>قاووت ${product.title}</h3><span class="product-weight">انتخاب بسته</span></div>
         <p class="product-desc">قوتوی ${product.title} هدهد؛ مناسب صبحانه، میان‌وعده و پذیرایی با طعم اصیل کرمانی.</p>
-        <div class="product-bottom"><div class="product-price"><strong>${formatPrice(price)}</strong><small>${modeLabel()} · هر کیلوگرم</small></div><button class="add-btn" type="button" data-add="${product.id}" aria-label="افزودن قاووت ${product.title}">+</button></div>
+        <div class="package-options" role="group" aria-label="انتخاب بسته قاووت ${product.title}">${packages.map((item) => `<button class="package-option${item.key === '1kg' ? ' is-active' : ''}" type="button" data-package="${item.key}" data-product-id="${product.id}" aria-pressed="${item.key === '1kg'}">${item.label}</button>`).join('')}</div>
+        <div class="product-bottom"><div class="product-price"><strong data-product-price>${formatPrice(price)}</strong><small data-product-unit>${modeLabel()} · ${packageLabel()}</small></div><button class="add-btn" type="button" data-add="${product.id}" data-package="1kg" aria-label="افزودن قاووت ${product.title} یک کیلوگرم">+</button></div>
       </div>
     </article>`;
   }).join('');
@@ -67,20 +77,20 @@ function renderCart() {
     items.innerHTML = '<div class="empty-cart"><div><div class="empty-mark">◌</div><strong>سبدت هنوز خالی است</strong><small>یک ترکیب خوش‌عطر برای شروع انتخاب کن.</small></div></div>';
     return;
   }
-  items.innerHTML = cart.map((item) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}" /><div><h3>${item.name}</h3><small>${item.modeLabel} · هر کیلوگرم</small><strong>${formatPrice(item.price * item.qty)}</strong><div class="qty-controls"><button type="button" data-qty="minus" data-id="${item.key}">−</button><span>${item.qty.toLocaleString('fa-IR')}</span><button type="button" data-qty="plus" data-id="${item.key}">+</button></div></div><button class="remove-line" type="button" data-remove="${item.key}" aria-label="حذف ${item.name}">×</button></div>`).join('');
+  items.innerHTML = cart.map((item) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}" /><div><h3>${item.name}</h3><small>${item.modeLabel} · ${item.packageLabel || item.weight || '۱ کیلوگرم'}</small><strong>${formatPrice(item.price * item.qty)}</strong><div class="qty-controls"><button type="button" data-qty="minus" data-id="${item.key}">−</button><span>${item.qty.toLocaleString('fa-IR')}</span><button type="button" data-qty="plus" data-id="${item.key}">+</button></div></div><button class="remove-line" type="button" data-remove="${item.key}" aria-label="حذف ${item.name}">×</button></div>`).join('');
 }
 
-function addToCart(productId) {
+function addToCart(productId, packageKey = '1kg') {
   const product = products.find((item) => String(item.id) === String(productId));
   if (!product) return;
-  const price = priceFor(product);
+  const price = packagePrice(product, packageKey);
   if (!price) { showToast('این محصول در نوع قالبی موجود نیست'); return; }
-  const key = cartKey(product.id);
+  const key = cartKey(product.id, selectedMode, packageKey);
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.qty += 1;
-  else cart.push({ key, id: product.id, name: `قاووت ${product.title}`, modeLabel: modeLabel(), price, qty: 1, image: productImage, weight: '۱ کیلوگرم' });
+  else cart.push({ key, id: product.id, name: `قاووت ${product.title}`, modeLabel: modeLabel(), packageKey, packageLabel: packageLabel(packageKey), price, qty: 1, image: productImage });
   persistCart();
-  showToast(`قاووت ${product.title} (${modeLabel()}) به سبد اضافه شد`);
+  showToast(`قاووت ${product.title} (${packageLabel(packageKey)}) به سبد اضافه شد`);
 }
 
 function changeQuantity(key, direction) {
@@ -117,14 +127,16 @@ function openProduct(productId) {
   const product = products.find((item) => String(item.id) === String(productId));
   if (!product) return;
   activeModalProduct = product;
-  const price = priceFor(product);
+  activeModalPackage = '1kg';
+  const price = packagePrice(product, activeModalPackage);
   $('#modalProductImage').src = productImage;
   $('#modalProductImage').alt = `قاووت ${product.title} هدهد`;
   $('#modalProductTag').textContent = `${productTag(product)} · ${modeLabel()}`;
   $('#modalProductName').textContent = `قاووت ${product.title}`;
-  $('#modalProductDescription').textContent = `قاووت ${product.title} هدهد از فهرست انواع قاووت سنتی؛ مناسب مصرف روزانه، صبحانه و پذیرایی. قیمت بر اساس هر کیلوگرم و به تومان محاسبه شده است.`;
-  $('#modalProductIngredients').textContent = `نوع ارائه: ${modeLabel()} · وزن: ۱ کیلوگرم`;
+  $('#modalProductDescription').textContent = `قاووت ${product.title} هدهد از فهرست انواع قاووت سنتی؛ مناسب مصرف روزانه، صبحانه و پذیرایی. قیمت بسته‌ها بر اساس نرخ هر کیلوگرم API محاسبه شده است.`;
+  $('#modalProductIngredients').textContent = `نوع ارائه: ${modeLabel()} · بسته: ${packageLabel(activeModalPackage)}`;
   $('#modalProductPrice').textContent = price ? formatPrice(price) : 'در این نوع موجود نیست';
+  $$('.modal-package-option').forEach((button) => { button.classList.toggle('is-active', button.dataset.package === activeModalPackage); button.setAttribute('aria-pressed', String(button.dataset.package === activeModalPackage)); });
   $('#modalAddButton').disabled = !price;
   $('#modalAddButton').style.opacity = price ? '1' : '.5';
   toggleModal('productModal', true);
@@ -154,8 +166,31 @@ setupReveal();
 loadProducts();
 
 document.addEventListener('click', (event) => {
+  const packageButton = event.target.closest('.package-option');
+  if (packageButton && packageButton.closest('.product-card')) {
+    const card = packageButton.closest('.product-card');
+    const product = products.find((item) => String(item.id) === String(card.dataset.productId));
+    const packageKey = packageButton.dataset.package;
+    if (!product) return;
+    card.querySelectorAll('.package-option').forEach((button) => { const active = button === packageButton; button.classList.toggle('is-active', active); button.setAttribute('aria-pressed', String(active)); });
+    card.querySelector('[data-product-price]').textContent = formatPrice(packagePrice(product, packageKey));
+    card.querySelector('[data-product-unit]').textContent = `${modeLabel()} · ${packageLabel(packageKey)}`;
+    card.querySelector('[data-add]').dataset.package = packageKey;
+    card.querySelector('[data-add]').setAttribute('aria-label', `افزودن قاووت ${product.title} ${packageLabel(packageKey)}`);
+    return;
+  }
+  const modalPackageButton = event.target.closest('.modal-package-option');
+  if (modalPackageButton && activeModalProduct) {
+    activeModalPackage = modalPackageButton.dataset.package;
+    const price = packagePrice(activeModalProduct, activeModalPackage);
+    $$('.modal-package-option').forEach((button) => { const active = button === modalPackageButton; button.classList.toggle('is-active', active); button.setAttribute('aria-pressed', String(active)); });
+    $('#modalProductIngredients').textContent = `نوع ارائه: ${modeLabel()} · بسته: ${packageLabel(activeModalPackage)}`;
+    $('#modalProductPrice').textContent = price ? formatPrice(price) : 'در این نوع موجود نیست';
+    $('#modalAddButton').disabled = !price;
+    return;
+  }
   const addButton = event.target.closest('[data-add]');
-  if (addButton) { addToCart(addButton.dataset.add); return; }
+  if (addButton) { addToCart(addButton.dataset.add, addButton.dataset.package); return; }
   const productCard = event.target.closest('.product-card');
   if (productCard && !event.target.closest('button')) { openProduct(productCard.dataset.productId); return; }
   const quantityButton = event.target.closest('[data-qty]');
@@ -167,7 +202,7 @@ document.addEventListener('click', (event) => {
   if (event.target.closest('[data-close-modal]')) { toggleModal('productModal', false); return; }
   if (event.target.closest('[data-close-checkout]')) { toggleModal('checkoutModal', false); return; }
   if (event.target.closest('#checkoutTrigger') && cart.length) { toggleCart(false); toggleModal('checkoutModal', true); return; }
-  if (event.target.closest('#modalAddButton') && activeModalProduct) { addToCart(activeModalProduct.id); toggleModal('productModal', false); return; }
+  if (event.target.closest('#modalAddButton') && activeModalProduct) { addToCart(activeModalProduct.id, activeModalPackage); toggleModal('productModal', false); return; }
   if (event.target.closest('.menu-toggle')) { $('.main-nav').classList.toggle('is-open'); return; }
   if (event.target.closest('.main-nav a')) $('.main-nav').classList.remove('is-open');
 });

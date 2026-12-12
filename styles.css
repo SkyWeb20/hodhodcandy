@@ -563,3 +563,16 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
 .benefit-card--featured:hover h3,
 .benefit-card--featured:hover p,
 .benefit-card--featured:hover a { color: #fff; }
+
+/* Package sizes and add-button alignment */
+.package-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 0 0 13px; }
+.package-option, .modal-package-option { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 7px 4px; font-family: inherit; font-size: 10px; transition: .2s; }
+.package-option:hover, .package-option.is-active, .modal-package-option:hover, .modal-package-option.is-active { background: var(--saffron); border-color: var(--saffron); color: var(--ink); font-weight: 800; }
+.add-btn { align-self: center; padding: 0; line-height: 1; }
+.modal-packages { margin: 18px 0 14px; }
+.modal-packages > span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 7px; }
+.modal-packages > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+@media (max-width: 600px) {
+  .package-options { gap: 4px; }
+  .package-option { font-size: 9px; padding-inline: 2px; }
+}
