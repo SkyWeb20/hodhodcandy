@@ -544,3 +544,14 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
   .location-map-visual:hover { box-shadow: 8px 12px 0 var(--saffron); }
   .location-map-copy .button { width: 100%; }
 }
+
+.map-links { display: flex; flex-wrap: wrap; gap: 9px; }
+.map-links .button { flex: 1 1 auto; justify-content: center; min-height: 42px; padding: 10px 13px; font-size: 11px; white-space: nowrap; }
+.map-links .button--balad { background: #e85d4a; color: #fff; }
+.map-links .button--balad:hover { background: #cf4938; }
+.map-links .button--google { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.map-links .button--google:hover { background: #f3eee3; }
+@media (max-width: 800px) {
+  .map-links { display: grid; grid-template-columns: 1fr; }
+  .map-links .button { width: 100%; }
+}
