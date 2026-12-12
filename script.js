@@ -1,29 +1,54 @@
+const API_URL = 'https://hodhodcandy.ir/api/get_prices.php';
 const productImage = '/manus-storage/public/async-images/iIBZHKbMp7s4Fn27rD1WGc/image-1.webp';
+const fallbackProducts = [
+  ['چهل گیاه', 1000, 1100], ['پسته', 5000, 5100], ['بادام', 3400, 3500], ['فندق', 4500, 4600],
+  ['گل گاو زبان مغزی', 3700, 3800], ['هفت مغز', 3000, 3100], ['نارگیل', 1000, 1100], ['نخود نارگیل', 1100, 1200],
+  ['گل سرخ نارگیل', 1200, 1300], ['گل گاو زبان نارگیل', 1300, 1400], ['چای ترش نارگیل', 1000, 1100], ['خشخاش', 1000, 1100],
+  ['کنجد خشخاش', 900, 1000], ['کنجد - نخود', 800, 900], ['آفتابگردان', 800, 900], ['قهوه', 1700, 1800],
+  ['خرفه', 700, 0], ['چهل گیاه رژیمی (بدون شکر)', 2000, 0]
+].map(([title, price_powder, price_shape], index) => ({ id: index + 1, title, price_powder, price_shape, num: index + 1 }));
 
-const products = [
-  { id: 'classic', name: 'قوتوی کلاسیک کرمانی', weight: '۲۵۰ گرم', category: 'classic', tag: 'پرفروش', price: 285000, ingredients: 'پسته · بادام · هل · دارچین', description: 'قاووت سنتی کرمانی با طعم متعادل و عطر هل؛ مناسب صبحانه، عصرانه و مصرف روزانه.' },
-  { id: 'energy', name: 'قوتوی انرژی هدهد', weight: '۲۵۰ گرم', category: 'energy', tag: 'انرژی روزانه', price: 315000, ingredients: 'گردو · کنجد · خرما · دارچین', description: 'قوتو با مغزها و دانه‌های مقوی برای صبح‌های شلوغ و میان‌وعده‌ای خوش‌طعم و سیرکننده.' },
-  { id: 'rose', name: 'قوتوی گل‌محمدی', weight: '۲۵۰ گرم', category: 'classic', tag: 'خوش‌عطر', price: 298000, ingredients: 'بادام · گل محمدی · هل · شکر سرخ', description: 'قاووت لطیف و معطر با رایحه‌ی گل محمدی؛ انتخابی دوست‌داشتنی برای عصرانه و هدیه.' },
-  { id: 'gift', name: 'پک هدیه قوتو هدهد', weight: '۲ × ۲۵۰ گرم', category: 'gift', tag: 'برای هدیه', price: 625000, ingredients: 'کلاسیک · انرژی · کارت دست‌نویس', description: 'دو شیشه قوتو کرمانی در جعبه‌ای شکیل؛ یک هدیه‌ی اصیل، خوش‌طعم و ماندگار برای عزیزان.' }
-];
-
+let products = fallbackProducts;
+let selectedMode = 'powder';
+let activeFilter = 'all';
 let cart = JSON.parse(localStorage.getItem('hodhod-cart') || '[]');
 let activeModalProduct = null;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-const formatPrice = (number) => `${number.toLocaleString('fa-IR')} تومان`;
+const formatPrice = (number) => `${Number(number).toLocaleString('fa-IR')} تومان`;
+const modeLabel = () => selectedMode === 'powder' ? 'پودری' : 'قالبی';
 
-function renderProducts(filter = 'all') {
+function categoryFor(product) {
+  if (product.title.includes('نارگیل')) return 'coconut';
+  if (['پسته', 'بادام', 'فندق', 'گل گاو زبان مغزی', 'هفت مغز'].some((word) => product.title.includes(word))) return 'nuts';
+  return 'special';
+}
+
+function productTag(product) {
+  if (product.title.includes('رژیمی')) return 'بدون شکر';
+  if (product.title.includes('پسته') || product.title.includes('هفت مغز')) return 'مغزدار';
+  if (product.title.includes('نارگیل')) return 'خوش‌عطر';
+  return 'اصیل کرمانی';
+}
+
+function priceFor(product) { return Number(selectedMode === 'powder' ? product.price_powder : product.price_shape); }
+function cartKey(productId, mode = selectedMode) { return `${productId}-${mode}`; }
+
+function renderProducts() {
+  const visible = products.filter((product) => activeFilter === 'all' || categoryFor(product) === activeFilter);
   const grid = $('#productGrid');
-  grid.innerHTML = products.map((product) => `
-    <article class="product-card reveal is-visible ${filter !== 'all' && product.category !== filter ? 'is-hidden' : ''}" data-category="${product.category}">
-      <div class="product-art"><span class="product-chip">${product.tag}</span><img src="${productImage}" alt="${product.name}" /></div>
+  grid.innerHTML = visible.map((product) => {
+    const price = priceFor(product);
+    const unavailable = price === 0;
+    return `<article class="product-card reveal is-visible ${unavailable ? 'product-card--unavailable' : ''}" data-category="${categoryFor(product)}" data-product-id="${product.id}">
+      <div class="product-art"><span class="product-chip">${productTag(product)}</span><img src="${productImage}" alt="قاووت ${product.title} هدهد" /></div>
       <div class="product-info">
-        <div class="product-topline"><h3>${product.name}</h3><span class="product-weight">${product.weight}</span></div>
-        <p class="product-desc">${product.description}</p>
-        <div class="product-bottom"><div class="product-price"><strong>${formatPrice(product.price)}</strong><small>${product.ingredients}</small></div><button class="add-btn" type="button" data-add="${product.id}" aria-label="افزودن ${product.name}">+</button></div>
+        <div class="product-topline"><h3>قاووت ${product.title}</h3><span class="product-weight">۱ کیلوگرم</span></div>
+        <p class="product-desc">قوتوی ${product.title} هدهد؛ مناسب صبحانه، میان‌وعده و پذیرایی با طعم اصیل کرمانی.</p>
+        <div class="product-bottom"><div class="product-price">${unavailable ? '<strong>ناموجود در قالبی</strong><small>نوع پودری موجود است</small>' : `<strong>${formatPrice(price)}</strong><small>${modeLabel()} · هر کیلوگرم</small>`}</div><button class="add-btn" type="button" data-add="${product.id}" aria-label="افزودن قاووت ${product.title}" ${unavailable ? 'disabled' : ''}>+</button></div>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 }
 
 function cartCount() { return cart.reduce((sum, item) => sum + item.qty, 0); }
@@ -40,29 +65,27 @@ function renderCart() {
     items.innerHTML = '<div class="empty-cart"><div><div class="empty-mark">◌</div><strong>سبدت هنوز خالی است</strong><small>یک ترکیب خوش‌عطر برای شروع انتخاب کن.</small></div></div>';
     return;
   }
-  items.innerHTML = cart.map((item) => `
-    <div class="cart-line">
-      <img src="${item.image}" alt="${item.name}" />
-      <div><h3>${item.name}</h3><small>${item.weight}</small><strong>${formatPrice(item.price * item.qty)}</strong><div class="qty-controls"><button type="button" data-qty="minus" data-id="${item.id}">−</button><span>${item.qty.toLocaleString('fa-IR')}</span><button type="button" data-qty="plus" data-id="${item.id}">+</button></div></div>
-      <button class="remove-line" type="button" data-remove="${item.id}" aria-label="حذف ${item.name}">×</button>
-    </div>`).join('');
+  items.innerHTML = cart.map((item) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}" /><div><h3>${item.name}</h3><small>${item.modeLabel} · هر کیلوگرم</small><strong>${formatPrice(item.price * item.qty)}</strong><div class="qty-controls"><button type="button" data-qty="minus" data-id="${item.key}">−</button><span>${item.qty.toLocaleString('fa-IR')}</span><button type="button" data-qty="plus" data-id="${item.key}">+</button></div></div><button class="remove-line" type="button" data-remove="${item.key}" aria-label="حذف ${item.name}">×</button></div>`).join('');
 }
 
 function addToCart(productId) {
-  const product = products.find((item) => item.id === productId);
+  const product = products.find((item) => String(item.id) === String(productId));
   if (!product) return;
-  const existing = cart.find((item) => item.id === productId);
+  const price = priceFor(product);
+  if (!price) { showToast('این محصول در نوع قالبی موجود نیست'); return; }
+  const key = cartKey(product.id);
+  const existing = cart.find((item) => item.key === key);
   if (existing) existing.qty += 1;
-  else cart.push({ ...product, qty: 1, image: productImage });
+  else cart.push({ key, id: product.id, name: `قاووت ${product.title}`, modeLabel: modeLabel(), price, qty: 1, image: productImage, weight: '۱ کیلوگرم' });
   persistCart();
-  showToast(`${product.name} به سبد اضافه شد`);
+  showToast(`قاووت ${product.title} (${modeLabel()}) به سبد اضافه شد`);
 }
 
-function changeQuantity(productId, direction) {
-  const item = cart.find((cartItem) => cartItem.id === productId);
+function changeQuantity(key, direction) {
+  const item = cart.find((cartItem) => cartItem.key === key);
   if (!item) return;
   item.qty += direction;
-  if (item.qty <= 0) cart = cart.filter((cartItem) => cartItem.id !== productId);
+  if (item.qty <= 0) cart = cart.filter((cartItem) => cartItem.key !== key);
   persistCart();
 }
 
@@ -70,7 +93,7 @@ function showToast(message) {
   $('#toastText').textContent = message;
   $('#toast').classList.add('is-visible');
   clearTimeout(showToast.timeout);
-  showToast.timeout = setTimeout(() => $('#toast').classList.remove('is-visible'), 2400);
+  showToast.timeout = setTimeout(() => $('#toast').classList.remove('is-visible'), 2600);
 }
 
 function toggleCart(open) {
@@ -89,16 +112,19 @@ function toggleModal(id, open) {
 }
 
 function openProduct(productId) {
-  const product = products.find((item) => item.id === productId);
+  const product = products.find((item) => String(item.id) === String(productId));
   if (!product) return;
   activeModalProduct = product;
+  const price = priceFor(product);
   $('#modalProductImage').src = productImage;
-  $('#modalProductImage').alt = product.name;
-  $('#modalProductTag').textContent = product.tag;
-  $('#modalProductName').textContent = product.name;
-  $('#modalProductDescription').textContent = product.description;
-  $('#modalProductIngredients').textContent = product.ingredients;
-  $('#modalProductPrice').textContent = formatPrice(product.price);
+  $('#modalProductImage').alt = `قاووت ${product.title} هدهد`;
+  $('#modalProductTag').textContent = `${productTag(product)} · ${modeLabel()}`;
+  $('#modalProductName').textContent = `قاووت ${product.title}`;
+  $('#modalProductDescription').textContent = `قاووت ${product.title} هدهد از فهرست انواع قاووت سنتی؛ مناسب مصرف روزانه، صبحانه و پذیرایی. قیمت بر اساس هر کیلوگرم و به تومان محاسبه شده است.`;
+  $('#modalProductIngredients').textContent = `نوع ارائه: ${modeLabel()} · وزن: ۱ کیلوگرم`;
+  $('#modalProductPrice').textContent = price ? formatPrice(price) : 'در این نوع موجود نیست';
+  $('#modalAddButton').disabled = !price;
+  $('#modalAddButton').style.opacity = price ? '1' : '.5';
   toggleModal('productModal', true);
 }
 
@@ -109,19 +135,31 @@ function setupReveal() {
   $$('.reveal').forEach((element) => observer.observe(element));
 }
 
+async function loadProducts() {
+  try {
+    const response = await fetch(API_URL, { headers: { Accept: 'application/json' } });
+    const payload = await response.json();
+    if (payload.success && Array.isArray(payload.data) && payload.data.length) products = payload.data;
+  } catch (error) {
+    console.info('فهرست داخلی قوتو استفاده شد؛ API در دسترس نبود.', error);
+  }
+  renderProducts();
+}
+
 renderProducts();
 renderCart();
 setupReveal();
+loadProducts();
 
 document.addEventListener('click', (event) => {
   const addButton = event.target.closest('[data-add]');
   if (addButton) { addToCart(addButton.dataset.add); return; }
   const productCard = event.target.closest('.product-card');
-  if (productCard && !event.target.closest('button')) { openProduct(productCard.dataset.category === 'classic' ? productCard.querySelector('[data-add]').dataset.add : productCard.querySelector('[data-add]').dataset.add); return; }
+  if (productCard && !event.target.closest('button')) { openProduct(productCard.dataset.productId); return; }
   const quantityButton = event.target.closest('[data-qty]');
   if (quantityButton) { changeQuantity(quantityButton.dataset.id, quantityButton.dataset.qty === 'plus' ? 1 : -1); return; }
   const removeButton = event.target.closest('[data-remove]');
-  if (removeButton) { cart = cart.filter((item) => item.id !== removeButton.dataset.remove); persistCart(); return; }
+  if (removeButton) { cart = cart.filter((item) => item.key !== removeButton.dataset.remove); persistCart(); return; }
   if (event.target.closest('.cart-trigger')) { toggleCart(true); return; }
   if (event.target.closest('[data-close-cart]') || event.target.id === 'overlay') { toggleCart(false); return; }
   if (event.target.closest('[data-close-modal]')) { toggleModal('productModal', false); return; }
@@ -129,13 +167,21 @@ document.addEventListener('click', (event) => {
   if (event.target.closest('#checkoutTrigger') && cart.length) { toggleCart(false); toggleModal('checkoutModal', true); return; }
   if (event.target.closest('#modalAddButton') && activeModalProduct) { addToCart(activeModalProduct.id); toggleModal('productModal', false); return; }
   if (event.target.closest('.menu-toggle')) { $('.main-nav').classList.toggle('is-open'); return; }
-  if (event.target.closest('.main-nav a')) { $('.main-nav').classList.remove('is-open'); }
+  if (event.target.closest('.main-nav a')) $('.main-nav').classList.remove('is-open');
 });
 
 $$('.filter-chip').forEach((chip) => chip.addEventListener('click', () => {
   $$('.filter-chip').forEach((item) => item.classList.remove('is-active'));
   chip.classList.add('is-active');
-  renderProducts(chip.dataset.filter);
+  activeFilter = chip.dataset.filter;
+  renderProducts();
+}));
+
+$$('.format-chip').forEach((chip) => chip.addEventListener('click', () => {
+  $$('.format-chip').forEach((item) => item.classList.remove('is-active'));
+  chip.classList.add('is-active');
+  selectedMode = chip.dataset.mode;
+  renderProducts();
 }));
 
 $('#checkoutForm').addEventListener('submit', (event) => {

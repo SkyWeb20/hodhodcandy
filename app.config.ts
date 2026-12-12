@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "./assets/images/icon.png"
+  logoUrl: "./assets/images/hodhod-logo.jpg"
 };
