@@ -576,3 +576,7 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
   .package-options { gap: 4px; }
   .package-option { font-size: 9px; padding-inline: 2px; }
 }
+
+/* White hero caption for contrast over the product visual */
+.hero-caption { color: #fff; text-shadow: 0 1px 5px rgba(37,36,31,.28); }
+.hero-caption .caption-number { color: #fff; }

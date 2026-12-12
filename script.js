@@ -19,6 +19,26 @@ const packages = [
   { key: '500g', label: 'نیم کیلو', fraction: .5 },
   { key: '1kg', label: '۱ کیلوگرم', fraction: 1 }
 ];
+const productProperties = {
+  'چهل گیاه رژیمی': 'ترکیب چهل گیاه بدون شکر افزوده؛ مناسب کسانی که طعم اصیل قوتو را با شیرینی کمتر می‌پسندند.',
+  'چهل گیاه': 'ترکیبی متنوع از گیاهان و ادویه‌های معطر؛ خوش‌عطر و مناسب صبحانه، میان‌وعده و پذیرایی.',
+  'پسته': 'با طعم پررنگ پسته و بافت مغزدار؛ انتخابی خوش‌طعم برای دوستداران مغزها و انرژی روزانه.',
+  'بادام': 'با عطر ملایم بادام و بافت نرم‌تر؛ مناسب ترکیب با شیر، ماست یا عسل.',
+  'فندق': 'عطر و طعم گرم فندق را در هر قاشق دارد و برای صبحانه و میان‌وعده انتخابی دلچسب است.',
+  'گل گاو زبان مغزی': 'ترکیب گل گاوزبان معطر با مغزها؛ خوش‌رنگ، خوش‌بو و مناسب یک نوشیدنی یا صبحانه گرم.',
+  'هفت مغز': 'ترکیبی از چند مغز با طعم لایه‌لایه و بافت متنوع؛ مناسب کسانی که تنوع مغزها را دوست دارند.',
+  'نارگیل': 'با عطر شیرین نارگیل و بافت لطیف؛ مناسب مصرف مستقیم یا ترکیب با شیر و ماست.',
+  'نخود نارگیل': 'ترکیب نخود و نارگیل با طعم متعادل و بافت دلچسب؛ مناسب شروع روز و میان‌وعده.',
+  'گل سرخ نارگیل': 'عطر گل سرخ در کنار شیرینی ملایم نارگیل؛ انتخابی لطیف برای پذیرایی و مصرف روزانه.',
+  'گل گاو زبان نارگیل': 'ترکیب معطر گل گاوزبان و نارگیل با طعمی متفاوت و خوش‌بو برای صبحانه و میان‌وعده.',
+  'چای ترش نارگیل': 'طعم متمایز و کمی ترش چای ترش در کنار عطر نارگیل؛ مناسب کسانی که طعم‌های متفاوت می‌پسندند.',
+  'خشخاش': 'با عطر دانه‌های خشخاش و طعمی گرم و آشنا؛ مناسب مصرف ساده یا ترکیب با شیر و عسل.',
+  'کنجد خشخاش': 'ترکیب کنجد و خشخاش با طعم دانه‌ای و برشته؛ مناسب صبحانه و پذیرایی.',
+  'کنجد - نخود': 'ترکیب کنجد و نخود با طعم دانه‌ای و بافت دلچسب؛ انتخابی ساده برای میان‌وعده.',
+  'آفتابگردان': 'با طعم آشنای تخمه آفتابگردان و عطر ملایم دانه‌ها؛ مناسب مصرف روزانه.',
+  'قهوه': 'ترکیبی با عطر و طعم مشخص قهوه؛ مناسب دوستداران طعم‌های عمیق و متفاوت.',
+  'خرفه': 'با طعم خاص خرفه و ادویه‌های همراه؛ انتخابی متفاوت برای تجربه‌ی قوتوهای کمتر معمول.'
+};
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const formatPrice = (number) => `${Number(number).toLocaleString('fa-IR')} تومان`;
@@ -44,6 +64,10 @@ function priceFor(product) {
 function packageFor(key = '1kg') { return packages.find((item) => item.key === key) || packages[2]; }
 function packagePrice(product, packageKey = '1kg') { return Math.round(priceFor(product) * packageFor(packageKey).fraction); }
 function packageLabel(packageKey = '1kg') { return packageFor(packageKey).label; }
+function propertiesFor(product) {
+  const match = Object.keys(productProperties).find((title) => product.title.includes(title));
+  return productProperties[match] || 'ترکیبی خوش‌عطر از مواد اولیه‌ی قوتو؛ مناسب صبحانه، میان‌وعده و پذیرایی.';
+}
 function cartKey(productId, mode = selectedMode, packageKey = '1kg') { return `${productId}-${mode}-${packageKey}`; }
 
 function renderProducts() {
@@ -133,7 +157,7 @@ function openProduct(productId) {
   $('#modalProductImage').alt = `قاووت ${product.title} هدهد`;
   $('#modalProductTag').textContent = `${productTag(product)} · ${modeLabel()}`;
   $('#modalProductName').textContent = `قاووت ${product.title}`;
-  $('#modalProductDescription').textContent = `قاووت ${product.title} هدهد از فهرست انواع قاووت سنتی؛ مناسب مصرف روزانه، صبحانه و پذیرایی. قیمت بسته‌ها بر اساس نرخ هر کیلوگرم API محاسبه شده است.`;
+  $('#modalProductDescription').textContent = propertiesFor(product);
   $('#modalProductIngredients').textContent = `نوع ارائه: ${modeLabel()} · بسته: ${packageLabel(activeModalPackage)}`;
   $('#modalProductPrice').textContent = price ? formatPrice(price) : 'در این نوع موجود نیست';
   $$('.modal-package-option').forEach((button) => { button.classList.toggle('is-active', button.dataset.package === activeModalPackage); button.setAttribute('aria-pressed', String(button.dataset.package === activeModalPackage)); });
