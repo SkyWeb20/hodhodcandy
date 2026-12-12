@@ -182,8 +182,7 @@ em { font-style: normal; color: var(--terracotta); }
 .guide-copy p { max-width: 390px; color: var(--muted); font-size: 14px; line-height: 2; margin: 22px 0 27px; }
 .guide-steps { display: flex; align-items: center; direction: ltr; }
 .guide-step { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 120px; direction: rtl; }
-.guide-step span { display: grid; place-items: center; width: 67px; height: 67px; border: 1px solid var(--terracotta); color: var(--terracotta); border-radius: 50%; font-size: 20px; font-weight: 800; margin-bottom: 12px; background: var(--cream); }
-.guide-step:nth-child(3) span { background: var(--saffron); border-color: var(--saffron); color: var(--ink); }
+.guide-step span { display: grid; place-items: center; width: 67px; height: 67px; border: 1px solid var(--saffron); color: var(--ink); border-radius: 50%; font-size: 20px; font-weight: 800; margin-bottom: 12px; background: var(--saffron); }
 .guide-step strong { font-size: 15px; }
 .guide-step small { color: var(--muted); font-size: 10px; }
 .guide-connector { flex: 1; border-top: 1px dashed rgba(168,86,61,.5); min-width: 36px; margin: -29px 3px 0; }
