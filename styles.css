@@ -523,3 +523,24 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
   .contact-checklist > div { display: grid; grid-template-columns: 35px 1fr; column-gap: 10px; align-items: center; }
   .contact-checklist span { grid-row: 1 / span 2; margin: 0; }
 }
+
+/* Neshan location map */
+.location-map { display: grid; grid-template-columns: .85fr 1.15fr; gap: 62px; align-items: center; padding-bottom: 110px; }
+.location-map-copy h2 { font-size: clamp(30px, 4vw, 47px); line-height: 1.4; letter-spacing: -.08em; margin: 14px 0 18px; }
+.location-map-copy h2 em { color: var(--terracotta); }
+.location-map-copy p { color: var(--muted); font-size: 14px; line-height: 2.15; max-width: 430px; margin: 0 0 20px; }
+.location-address { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0 16px; margin: 20px 0 24px; }
+.location-address span, .location-address strong { display: block; }
+.location-address span { color: var(--muted); font-size: 10px; }
+.location-address strong { font-size: 14px; margin-top: 4px; }
+.location-map-visual { position: relative; display: block; overflow: hidden; border-radius: 20px; border: 1px solid rgba(76,42,31,.14); background: var(--paper); box-shadow: 12px 12px 0 var(--saffron); transition: transform .2s, box-shadow .2s; }
+.location-map-visual:hover { transform: translateY(-5px); box-shadow: 12px 17px 0 var(--saffron); }
+.location-map-visual img { display: block; width: 100%; height: auto; min-height: 320px; object-fit: cover; }
+.location-map-badge { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border-radius: 999px; background: var(--dark-green); color: var(--saffron); font-size: 11px; font-weight: 900; box-shadow: 0 5px 15px rgba(37,36,31,.2); }
+.location-map-badge b { font-size: 17px; line-height: 1; }
+@media (max-width: 800px) {
+  .location-map { grid-template-columns: 1fr; gap: 34px; padding-bottom: 80px; }
+  .location-map-visual { order: -1; box-shadow: 8px 8px 0 var(--saffron); }
+  .location-map-visual:hover { box-shadow: 8px 12px 0 var(--saffron); }
+  .location-map-copy .button { width: 100%; }
+}
