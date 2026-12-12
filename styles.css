@@ -69,7 +69,7 @@ em { font-style: normal; color: var(--terracotta); }
 .button { border: 0; display: inline-flex; justify-content: center; align-items: center; gap: 16px; border-radius: 12px; min-height: 48px; padding: 0 22px; font-weight: 800; font-size: 13px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .button span { font-size: 19px; line-height: 0; }
 .button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37,36,31,.12); }
-.button--primary { background: var(--saffron); color: #352916; }
+.button--primary { background: var(--pistachio); color: #fff; box-shadow: 0 8px 18px rgba(31,174,53,.2); }
 .button--dark { background: var(--dark-green); color: white; }
 .button--full { width: 100%; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
@@ -137,8 +137,8 @@ em { font-style: normal; color: var(--terracotta); }
 .product-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 13px; }
 .product-price strong { display: block; font-size: 14px; }
 .product-price small { display: block; color: var(--muted); font-size: 9px; }
-.add-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 11px; background: var(--dark-green); color: white; font-size: 22px; transition: .2s; }
-.add-btn:hover { background: var(--saffron); color: var(--ink); transform: rotate(90deg); }
+.add-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 11px; background: var(--pistachio); color: white; font-size: 22px; transition: .2s; box-shadow: 0 5px 12px rgba(31,174,53,.18); }
+.add-btn:hover { background: var(--dark-green); color: white; transform: rotate(90deg); }
 .add-btn:disabled { cursor: not-allowed; background: rgba(76,42,31,.25); transform: none; }
 .products-footer { display: flex; justify-content: space-between; margin-top: 28px; color: var(--muted); font-size: 11px; }
 .products-footer .text-link { color: var(--ink); }
