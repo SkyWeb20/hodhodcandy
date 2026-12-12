@@ -31,21 +31,23 @@ function productTag(product) {
   return 'اصیل کرمانی';
 }
 
-function priceFor(product) { return Number(selectedMode === 'powder' ? product.price_powder : product.price_shape); }
+function priceFor(product) {
+  const rawPrice = Number(selectedMode === 'powder' ? product.price_powder : product.price_shape);
+  return rawPrice > 0 ? rawPrice * 1000 : 0;
+}
 function cartKey(productId, mode = selectedMode) { return `${productId}-${mode}`; }
 
 function renderProducts() {
-  const visible = products.filter((product) => activeFilter === 'all' || categoryFor(product) === activeFilter);
+  const visible = products.filter((product) => priceFor(product) > 0 && (activeFilter === 'all' || categoryFor(product) === activeFilter));
   const grid = $('#productGrid');
   grid.innerHTML = visible.map((product) => {
     const price = priceFor(product);
-    const unavailable = price === 0;
-    return `<article class="product-card reveal is-visible ${unavailable ? 'product-card--unavailable' : ''}" data-category="${categoryFor(product)}" data-product-id="${product.id}">
+    return `<article class="product-card reveal is-visible" data-category="${categoryFor(product)}" data-product-id="${product.id}">
       <div class="product-art"><span class="product-chip">${productTag(product)}</span><img src="${productImage}" alt="قاووت ${product.title} هدهد" /></div>
       <div class="product-info">
         <div class="product-topline"><h3>قاووت ${product.title}</h3><span class="product-weight">۱ کیلوگرم</span></div>
         <p class="product-desc">قوتوی ${product.title} هدهد؛ مناسب صبحانه، میان‌وعده و پذیرایی با طعم اصیل کرمانی.</p>
-        <div class="product-bottom"><div class="product-price">${unavailable ? '<strong>ناموجود در قالبی</strong><small>نوع پودری موجود است</small>' : `<strong>${formatPrice(price)}</strong><small>${modeLabel()} · هر کیلوگرم</small>`}</div><button class="add-btn" type="button" data-add="${product.id}" aria-label="افزودن قاووت ${product.title}" ${unavailable ? 'disabled' : ''}>+</button></div>
+        <div class="product-bottom"><div class="product-price"><strong>${formatPrice(price)}</strong><small>${modeLabel()} · هر کیلوگرم</small></div><button class="add-btn" type="button" data-add="${product.id}" aria-label="افزودن قاووت ${product.title}">+</button></div>
       </div>
     </article>`;
   }).join('');

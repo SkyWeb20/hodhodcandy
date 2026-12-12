@@ -5,8 +5,9 @@
 - ورودی اصلی: `index.html`
 - استایل: `styles.css`
 - رفتارهای تعاملی: `script.js` با state ساده‌ی سبد خرید و `localStorage`
-- مسیرها: `public/manus-routes.json`
+- مسیرها: `public/manus-routes.json` برای `/` و `/blog.html`
 - دارایی‌های تصویری: تصاویر محصول تولیدشده و سرویس‌شده از Managed Storage
+- داده‌ی کاتالوگ: API عمومی هدهد با fallback داخلی برای محیط‌هایی که CORS را محدود می‌کنند
 - توسعه: Python `http.server` روی پورت 3000 برای Preview
 
 ## Design Movement

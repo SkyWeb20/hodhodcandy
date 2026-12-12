@@ -380,3 +380,49 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
   .checkout-card { padding: 42px 24px 28px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Hodhod editorial journal */
+.blog-body { background-image: radial-gradient(rgba(141,77,46,.065) .7px, transparent .7px); }
+.blog-shop-link { min-height: 40px; padding-inline: 16px; font-size: 11px; }
+.blog-page { padding-bottom: 110px; }
+.blog-hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 80px; padding-top: 75px; padding-bottom: 80px; }
+.blog-hero-copy h1 { font-size: clamp(36px, 5vw, 62px); line-height: 1.25; letter-spacing: -.08em; margin: 17px 0 20px; }
+.blog-hero-copy p { max-width: 480px; color: var(--muted); font-size: 15px; line-height: 2; }
+.blog-hero-art { position: relative; min-height: 365px; }
+.blog-hero-art::before { content: ''; position: absolute; inset: 14px 0 0 25px; border: 1px solid var(--terracotta); border-radius: 180px 180px 20px 20px; transform: rotate(-4deg); }
+.blog-hero-art img { position: absolute; inset: 0 25px 25px 0; width: calc(100% - 25px); height: calc(100% - 25px); object-fit: cover; border-radius: 180px 180px 20px 20px; }
+.blog-hero-art > span { position: absolute; left: -4px; bottom: 10px; display: grid; place-items: center; width: 90px; height: 90px; border-radius: 50%; background: var(--saffron); color: var(--ink); font-size: 14px; font-weight: 900; line-height: 1.35; text-align: center; transform: rotate(-8deg); }
+.article-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.blog-article { background: var(--paper); border: 1px solid rgba(76,42,31,.1); border-radius: 20px; padding: 34px 32px 37px; box-shadow: 0 12px 35px rgba(76,42,31,.045); }
+.blog-article:first-child { grid-column: 1 / -1; padding-inline: clamp(28px, 8vw, 125px); }
+.article-kicker { color: var(--terracotta); font-size: 11px; font-weight: 800; margin-bottom: 13px; }
+.blog-article h2 { font-size: clamp(24px, 3vw, 38px); line-height: 1.45; letter-spacing: -.06em; margin: 0 0 20px; }
+.blog-article h3 { color: var(--dark-green); font-size: 19px; line-height: 1.6; margin: 27px 0 8px; }
+.blog-article p { color: #5f5149; font-size: 14px; line-height: 2.15; margin: 0 0 15px; }
+.blog-article .article-lead { color: var(--ink); font-size: 16px; line-height: 2; border-right: 3px solid var(--saffron); padding-right: 17px; margin-bottom: 25px; }
+.health-note { background: var(--pistachio-soft); border-right: 3px solid var(--pistachio); border-radius: 10px; padding: 14px 16px; color: var(--dark-green); font-size: 12px; line-height: 1.95; margin-top: 22px; }
+.article-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--saffron-soft); border-radius: 13px; padding: 17px; margin-top: 24px; color: var(--ink); font-size: 12px; }
+.article-cta .button { min-height: 40px; font-size: 11px; padding-inline: 14px; flex-shrink: 0; }
+.blog-sources { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; margin-top: 34px; padding: 42px 48px; border-radius: 20px; background: var(--dark-green); color: #fff8e9; }
+.blog-sources h2 { font-size: 31px; line-height: 1.45; letter-spacing: -.07em; margin: 13px 0 0; }
+.blog-sources h2 em { color: var(--saffron); }
+.blog-sources p { color: rgba(255,248,233,.72); font-size: 12px; line-height: 2; margin-top: 0; }
+.blog-sources ul { margin: 17px 0 0; padding: 0 17px 0 0; color: rgba(255,248,233,.75); font-size: 11px; line-height: 2.2; }
+.blog-sources a { color: var(--saffron); text-decoration: underline; text-underline-offset: 3px; }
+.blog-sources .eyebrow { color: var(--saffron); }
+@media (max-width: 720px) {
+  .blog-shop-link { display: none; }
+  .blog-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; padding-bottom: 55px; }
+  .blog-hero-copy h1 { font-size: 39px; }
+  .blog-hero-copy p { font-size: 13px; }
+  .blog-hero-art { min-height: 290px; }
+  .article-layout { grid-template-columns: 1fr; }
+  .blog-article:first-child { grid-column: auto; padding-inline: 25px; }
+  .blog-article { padding: 27px 23px 30px; }
+  .blog-article h2 { font-size: 25px; }
+  .blog-article h3 { font-size: 17px; }
+  .blog-article p { font-size: 13px; }
+  .article-cta { align-items: stretch; flex-direction: column; }
+  .article-cta .button { width: 100%; }
+  .blog-sources { grid-template-columns: 1fr; gap: 18px; padding: 31px 24px; }
+}
