@@ -213,18 +213,20 @@ details[open] summary span { transform: rotate(45deg); }
 details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650px; margin: 11px 0 3px; }
 
 .newsletter-section { padding-bottom: 100px; }
-.newsletter-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; background: var(--pistachio-soft); border-radius: 20px; padding: 46px 55px; position: relative; overflow: hidden; }
+.newsletter-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; background: linear-gradient(135deg, var(--pistachio-soft), #eef7dc); border: 1px solid rgba(76,42,31,.08); border-radius: 24px; padding: 46px 55px; position: relative; overflow: hidden; box-shadow: 0 18px 40px rgba(43,38,27,.08); }
 .newsletter-inner::after { content: '✳'; position: absolute; left: 35%; top: -72px; color: rgba(95,119,92,.14); font-size: 260px; line-height: 1; }
 .newsletter-label { color: var(--pistachio); font-size: 11px; font-weight: 800; }
 .newsletter-inner h2 { font-size: 35px; margin-top: 9px; }
 .newsletter-inner h2 em { color: var(--terracotta); }
 .newsletter-form { min-width: 350px; z-index: 1; }
-.newsletter-form label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
-.newsletter-form > div { display: flex; border-bottom: 1px solid var(--dark-green); }
+.newsletter-form label { display: block; font-size: 11px; font-weight: 800; margin-bottom: 9px; }
+.newsletter-form > div { display: flex; align-items: center; gap: 7px; padding: 5px 5px 5px 15px; background: rgba(255,255,255,.72); border: 1px solid rgba(76,42,31,.16); border-radius: 15px; box-shadow: 0 8px 18px rgba(43,38,27,.07); transition: border-color .2s, box-shadow .2s; }
+.newsletter-form > div:focus-within { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(141,77,46,.1); }
 .newsletter-form input { width: 100%; border: 0; outline: 0; background: transparent; padding: 8px 0; direction: ltr; text-align: left; font-size: 12px; color: var(--ink); }
 .newsletter-form input::placeholder { color: rgba(37,36,31,.45); }
-.newsletter-form button { border: 0; background: var(--dark-green); color: white; width: 39px; height: 39px; border-radius: 10px 10px 0 0; font-size: 20px; }
-.newsletter-form small { display: block; color: var(--pistachio); font-size: 10px; margin-top: 10px; }
+.newsletter-form button { border: 0; background: var(--dark-green); color: white; width: 40px; height: 40px; border-radius: 11px; font-size: 20px; transition: transform .2s, background .2s; }
+.newsletter-form button:hover { background: var(--terracotta); transform: translateX(-2px); }
+.newsletter-form small { display: block; color: #587550; font-size: 10px; margin-top: 10px; }
 
 .site-footer { background: #252a23; color: #f3f2e9; padding: 55px 0 23px; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr .8fr .95fr 1fr; gap: 40px; padding-bottom: 56px; }
@@ -236,9 +238,11 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
 .footer-col { display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: rgba(243,242,233,.58); }
 .footer-col strong { color: #f3f2e9; margin-bottom: 7px; font-size: 12px; }
 .footer-col a:hover { color: var(--saffron-soft); }
+.footer-contact { align-items: center; text-align: center; }
 .footer-contact span { font-size: 10px; }
-.socials { display: flex; gap: 7px; margin-top: 11px; }
-.socials a { width: 30px; height: 30px; display: grid; place-items: center; color: #f3f2e9; border: 1px solid rgba(243,242,233,.25); border-radius: 50%; font-size: 16px; }
+.socials { display: flex; justify-content: center; gap: 9px; margin-top: 13px; }
+.socials a { width: 40px; height: 40px; display: grid; place-items: center; color: #f3f2e9; background: rgba(255,255,255,.07); border: 1px solid rgba(243,242,233,.3); border-radius: 13px; font-size: 20px; box-shadow: 0 7px 14px rgba(0,0,0,.12); transition: transform .2s, color .2s, background .2s, border-color .2s; }
+.socials a:hover { transform: translateY(-4px); color: var(--ink); background: var(--saffron); border-color: var(--saffron); }
 .footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid rgba(243,242,233,.12); padding-top: 18px; color: rgba(243,242,233,.4); font-size: 10px; }
 
 .overlay { position: fixed; inset: 0; z-index: 39; visibility: hidden; opacity: 0; background: rgba(26, 30, 26, .45); transition: .3s; }
