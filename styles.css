@@ -220,9 +220,9 @@ details p { color: var(--muted); font-size: 12px; line-height: 2; max-width: 650
 .newsletter-inner h2 em { color: var(--terracotta); }
 .newsletter-form { min-width: 350px; z-index: 1; }
 .newsletter-form label { display: block; font-size: 11px; font-weight: 800; margin-bottom: 9px; }
-.newsletter-form > div { display: flex; align-items: stretch; gap: 0; min-height: 50px; padding: 0 0 0 14px; background: rgba(255,255,255,.72); border: 1px solid rgba(76,42,31,.16); border-radius: 15px; overflow: hidden; box-shadow: 0 8px 18px rgba(43,38,27,.07); transition: border-color .2s, box-shadow .2s; }
+.newsletter-form > div { display: flex; align-items: stretch; gap: 0; min-height: 50px; padding: 0; background: rgba(255,255,255,.72); border: 1px solid rgba(76,42,31,.16); border-radius: 15px; overflow: hidden; box-shadow: 0 8px 18px rgba(43,38,27,.07); transition: border-color .2s, box-shadow .2s; }
 .newsletter-form > div:focus-within { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(141,77,46,.1); }
-.newsletter-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 0; direction: rtl; text-align: right; font-size: 12px; color: var(--ink); }
+.newsletter-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 12px 8px 0; direction: rtl; text-align: right; font-size: 12px; color: var(--ink); }
 .newsletter-form input::placeholder { color: rgba(37,36,31,.45); }
 .newsletter-form button { flex: 0 0 50px; align-self: stretch; border: 0; background: var(--dark-green); color: white; width: 50px; min-height: 50px; border-radius: 0; font-size: 20px; transition: transform .2s, background .2s; }
 .newsletter-form button:hover { background: var(--terracotta); transform: translateX(-2px); }
