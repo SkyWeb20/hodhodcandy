@@ -1,5 +1,5 @@
 const API_URL = 'https://hodhodcandy.ir/api/get_prices.php';
-const productImage = '/manus-storage/public/async-images/iIBZHKbMp7s4Fn27rD1WGc/image-1.webp';
+const productImage = 'assets/images/hodhod-story.webp';
 const fallbackProducts = [
   ['چهل گیاه', 1000, 1100], ['پسته', 5000, 5100], ['بادام', 3400, 3500], ['فندق', 4500, 4600],
   ['گل گاو زبان مغزی', 3700, 3800], ['هفت مغز', 3000, 3100], ['نارگیل', 1000, 1100], ['نخود نارگیل', 1100, 1200],
